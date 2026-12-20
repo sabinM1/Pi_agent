@@ -1,0 +1,94 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ],
+      "description": "Control a live Blender GUI session via the MCP for Blender add-on (socket 127.0.0.1:9876): scene info, execute_blender_code, viewport look, asset import, render."
+    },
+    "mcp-server-brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      }
+    },
+    "espidf": {
+      "command": "C:\\Users\\sabin\\.espressif\\python_env\\idf6.1_py3.11_env\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "esp_idf_mcp"
+      ],
+      "env": {
+        "IDF_PATH": "C:\\esp\\v6.1\\esp-idf",
+        "IDF_TOOLS_PATH": "C:\\Users\\sabin\\.espressif",
+        "IDF_PYTHON_ENV_PATH": "C:\\Users\\sabin\\.espressif\\python_env\\idf6.1_py3.11_env"
+      }
+    },
+    "solidworks-mcp": {
+      "command": "uvx",
+      "args": [
+        "solidworks-mcp@0.21.0"
+      ]
+    },
+    "pcb-router": {
+      "command": "pcb-router",
+      "args": [
+        "mcp",
+        "--root",
+        "C:/Users/sabin/Desktop/Info"
+      ],
+      "env": {
+        "KICAD_PYTHON": "D:\\Programe\\KiCad\\bin\\python.exe",
+        "KICAD_CLI": "D:\\Programe\\KiCad\\bin\\kicad-cli.exe"
+      }
+    },
+    "kicad": {
+      "command": "kicad-mcp-pro",
+      "args": [
+        "--transport",
+        "stdio",
+        "--profile",
+        "default",
+        "--mode",
+        "write",
+        "--project-dir",
+        "C:\\Users\\sabin\\Desktop\\Info\\VL53L8CX carrier"
+      ],
+      "env": {
+        "KICAD_MCP_KICAD_CLI": "D:\\Programe\\KiCad\\bin\\kicad-cli.exe"
+      }
+    },
+    "kicad-pcb": {
+      "command": "kicad-mcp-pro",
+      "args": [
+        "--transport",
+        "stdio",
+        "--profile",
+        "pcb_only",
+        "--mode",
+        "write",
+        "--project-dir",
+        "C:\\Users\\sabin\\Desktop\\Info\\VL53L8CX carrier"
+      ],
+      "env": {
+        "KICAD_MCP_KICAD_CLI": "D:\\Programe\\KiCad\\bin\\kicad-cli.exe"
+      }
+    },
+    "open-websearch": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "open-websearch@latest"
+      ],
+      "env": {
+        "MODE": "stdio",
+        "DEFAULT_SEARCH_ENGINE": "duckduckgo"
+      }
+    }
+  }
+}

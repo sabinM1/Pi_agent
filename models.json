@@ -1,0 +1,27 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "qwen-local": {
+      "name": "qwen-local",
+      "baseUrl": "http://YOUR_LOCAL_HOST:8095/v1",
+      "api": "openai-completions",
+      "apiKey": "${QWEN_LOCAL_API_KEY}",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B GSQ-RCO-Q3_K (Q8_0)",
+          "contextWindow": 131072,
+          "maxTokens": 65536,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high"
+          }
+        }
+      ]
+    }
+  }
+}

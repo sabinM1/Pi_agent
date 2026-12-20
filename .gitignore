@@ -1,0 +1,21 @@
+# Secrets and machine-specific state
+auth.json
+.env
+*.env.local
+
+# Pi runtime state
+sessions/
+models-store.json
+install/
+npm/
+git/
+bin/
+tmp/
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Never commit local real-key files created while restoring
+auth.json.bak

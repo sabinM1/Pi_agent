@@ -1,0 +1,12 @@
+{
+  "threshold": 80,
+  "alignPiThreshold": true,
+  "alignedReserveTokens": {
+    "opencode-go/muse-spark-1.3-contributor": 314573,
+    "opencode-go/beam-contributor": 314573,
+    "opencode-go/hy4-flash": 314573,
+    "openrouter/anthropic/claude-opus-5.5": 300000,
+    "opencode-go/kimi-k3.1-pro": 314573,
+    "qwen-local/qwen4-35b-a3b": 26214
+  }
+}

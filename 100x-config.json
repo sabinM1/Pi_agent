@@ -1,0 +1,19 @@
+{
+  "builder": {
+    "provider": "opencode-go",
+    "model": "deepseek-v4.1-flash",
+    "options": {}
+  },
+  "review": {
+    "provider": "opencode-go",
+    "model": "glm-5.3-flash",
+    "options": {},
+    "fallbackModel": "gpt-6-luna",
+    "fallbackOptions": {}
+  },
+  "quick": {
+    "provider": "opencode-go",
+    "model": "deepseek-v4.1-flash-fast",
+    "options": {}
+  }
+}
