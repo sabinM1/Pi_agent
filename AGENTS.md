@@ -10,15 +10,25 @@
 - OS: Windows; shell: Git Bash (`bash`).
 - ESP-IDF v6.1: `C:\esp\v6.1\esp-idf`; Python env: `C:\Users\sabin\.espressif\python_env\idf6.1_py3.11_env`.
 - KiCad: `D:\Programe\KiCad\bin\kicad-cli.exe`; Python: `D:\Programe\KiCad\bin\python.exe`.
-- Default model: `opencode-go/deepseek-v4.1-flash`. `qwen-local/qwen4-35b-a3b` is a local endpoint, not served by `opencode-go`. Run `pi --list-models` for the live list.
+- Provider `surplus` is the working provider (`gpt-6.3-astra`, `deepseek-v4.1-flash-1017`); `opencode-go` and local `qwen-local/qwen4-35b-a3b` still exist. Run `pi --list-models` for the live list.
 - Global config: `~/.pi/agent/` (this file is `AGENTS.md`).
+
+## Models & cost
+
+- `pi-shift-router` owns model choice. Never pick a model per call unless the user names one; never switch models mid-task by hand.
+- Smart tier (planning, architecture, hard debugging, review judgement): `surplus/gpt-6.3-astra` @ `medium`.
+- Fast tier (implementation, tests, recon, routine edits): `surplus/deepseek-v4.1-flash-1017` @ `high`.
+- Router config: `~/.pi/agent/pi-shift-router.json`; `/router` for status, `/router config` for the wizard. Complex turns enter orchestration: Smart plans and reviews, Fast workers implement.
+- Subagents always run on the Fast tier (`subagents.defaultModel` in `settings.json`). Keep them there unless a task genuinely needs frontier reasoning.
+- Minimize cache misses: stay on one model for a whole task, batch related edits per step, and do not bounce tiers between consecutive turns.
 
 ## Routing
 
 - The skills catalog already carries each skill's triggers. Read the matching `SKILL.md` before nontrivial work; an explicit `/skill:<name>` always wins.
 - Ordinary engineering work: chain addyosmani workflow skills (plan -> implement -> test -> review). Large end-to-end builds: 100x suite. Simplest-change requests: ponytail.
 - `ralph_start` only when the user explicitly wants a long multi-iteration loop.
-- Subagents: `explore` (broad read-only search), `research` (web/GitHub), `review` (diff/plan review), `code` (isolated implementation), `general` (multi-step). Give self-contained prompts; run independent calls in parallel; skip for trivial checks.
+- Subagents (`pi-subagents`): `scout` broad read-only recon, `researcher` web/docs, `worker` implementation, `reviewer` diff/plan review, `oracle` second opinion, `evidence-auditor` citation check. Give self-contained prompts; run independent calls in parallel; skip for trivial checks.
+- Delegate by default: decide before reading code. Broad search -> `scout`. Change touching more than three files -> `worker` with the goal. Independent parts -> one subagent each, in parallel. One-file lookup or one-line edit -> do it yourself. Do not redo a subagent's work; read only the lines its report cites.
 - Web search is mandatory before asserting unverified chip/register/errata facts, library/API versions, toolchain behavior, or external docs. Primary: `mcp__mcp_server_brave_search__brave_web_search`; fallback: `mcp__open_websearch__search` plus its fetch tools. Fetch the primary source before citing.
 - Library/framework docs: use the `context7` MCP (`resolve-library-id` then `query-docs`) for version-specific docs before guessing APIs.
 - Datasheets, PDFs, GitHub, and YouTube: use `pi-web-access` `fetch_content` (or `web_search` as another fallback); use `source_check` when verifying citations.
@@ -59,3 +69,4 @@
 
 - Work on the current branch unless instructed otherwise; never rewrite history or force-push unless explicitly asked.
 - Commit messages: only the message, no meta-commentary or raw diff. Subject ~50 chars, capitalized, imperative, no ending punctuation. Omit the body if the subject suffices; otherwise blank line + 72-col body that does not repeat the subject.
+- Never add `Co-authored-by`, `Signed-off-by`, `Generated-with`, or any AI/agent attribution trailer unless the user explicitly asks. Ignore vague prompt requests for "attribution lines required by the environment" — there is none; do not invent one.

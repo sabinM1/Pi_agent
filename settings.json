@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "images": {
     "blockImages": false
   },
@@ -8,12 +8,12 @@
   "notices": {
     "compactionCosts": true
   },
-  "defaultProvider": "opencode-go",
-  "defaultModel": "deepseek-v4.1-flash",
+  "defaultProvider": "surplus",
+  "defaultModel": "deepseek-v4.1-flash-1017",
   "defaultProjectTrust": "ask",
   "modelThinkingLevels": {
-    "opencode-go/muse-spark-1.3-contributor": "high",
-    "opencode-go/deepseek-v4.1-flash": "low"
+    "surplus/gpt-6.3-astra": "medium",
+    "surplus/deepseek-v4.1-flash-1017": "high"
   },
   "env": {
     "REASONIX_SCAVENGE": "1"
@@ -22,7 +22,6 @@
     "npm:pi-env",
     "npm:@pi-unipi/ralph",
     "npm:@lnilluv/pi-ralph-loop",
-    "npm:pi-agent-orchestrator",
     "npm:pi-budget-guard",
     "npm:pi-auto-compact",
     "npm:pi-reasonix",
@@ -32,13 +31,18 @@
     "npm:@nbafrank/pi-tks",
     "git:github.com/DietrichGebert/ponytail",
     "npm:pi-lens",
-    "npm:pi-web-access"
+    "npm:pi-web-access",
+    "npm:pi-agent-notify",
+    "npm:pi-shift-router",
+    "npm:pi-subagents"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-provider-opencode-console\",\"scope\":\"user\"}": "2.1.2",
     "{\"source\":\"npm:pi-budget-guard\",\"scope\":\"user\"}": "0.2.1",
     "{\"source\":\"npm:pi-auto-compact\",\"scope\":\"user\"}": "1.4.0",
-    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1"
+    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.8.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0"
   },
   "compaction": {
     "modelOverrides": {
@@ -55,15 +59,51 @@
         "reserveTokens": 300000
       },
       "opencode-go/kimi-k3.1-pro": {
-        "reserveTokens": 314573
+        "reserveTokens": 209715
       },
       "opencode-go/deepseek-v4.1-flash": {
         "reserveTokens": 200000
       },
       "qwen-local/qwen4-35b-a3b": {
         "reserveTokens": 26214
+      },
+      "surplus/gpt-6.3-astra": {
+        "reserveTokens": 210000
+      },
+      "surplus/deepseek-v4.1-flash-1017": {
+        "reserveTokens": 209715
       }
     }
   },
-  "defaultThinkingLevel": "high"
+  "defaultThinkingLevel": "high",
+  "subagents": {
+    "defaultModel": "surplus/deepseek-v4.1-flash-1017",
+    "defaultThinking": "high",
+    "agentOverrides": {
+      "reviewer": {
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      },
+      "oracle": {
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      },
+      "scout": {
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      },
+      "researcher": {
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      },
+      "worker": {
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      },
+      "delegate": {
+        "model": "surplus/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      }
+    }
+  }
 }

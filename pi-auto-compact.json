@@ -6,7 +6,9 @@
     "opencode-go/beam-contributor": 314573,
     "opencode-go/hy4-flash": 314573,
     "openrouter/anthropic/claude-opus-5.5": 300000,
-    "opencode-go/kimi-k3.1-pro": 314573,
-    "qwen-local/qwen4-35b-a3b": 26214
+    "opencode-go/kimi-k3.1-pro": 209715,
+    "qwen-local/qwen4-35b-a3b": 26214,
+    "surplus/gpt-6.3-astra": 210000,
+    "surplus/deepseek-v4.1-flash-1017": 209715
   }
 }

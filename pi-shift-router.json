@@ -1,0 +1,59 @@
+{
+  "enabled": true,
+  "tiers": {
+    "smart": {
+      "models": [
+        {
+          "provider": "surplus",
+          "model": "gpt-6.3-astra",
+          "priority": 1
+        },
+        {
+          "provider": "surplus",
+          "model": "deepseek-v4.1-flash-1017",
+          "priority": 2
+        }
+      ]
+    },
+    "fast": {
+      "models": [
+        {
+          "provider": "surplus",
+          "model": "deepseek-v4.1-flash-1017",
+          "priority": 1
+        }
+      ]
+    }
+  },
+  "routing": {
+    "judge": {
+      "mode": "fast-chain"
+    },
+    "cacheAware": {
+      "enabled": true,
+      "idleBoundaryMs": 300000
+    },
+    "economics": {
+      "mode": "default",
+      "reworkPenalty": 3,
+      "downgradeMemory": 3
+    },
+    "window": {
+      "size": 7,
+      "minConfidence": 0.5
+    }
+  },
+  "orchestration": {
+    "mode": "auto",
+    "maxRounds": 6,
+    "escalationThreshold": 2,
+    "requireSmartModel": true,
+    "audit": {
+      "enabled": true
+    }
+  },
+  "ux": {
+    "statusBar": true,
+    "inlineToast": true
+  }
+}
